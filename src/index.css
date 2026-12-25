@@ -1,29 +1,44 @@
 @import "tailwindcss";
 
-/* Control-room palette: warm charcoal, signal amber, status green. */
+/* Control-room palette: pale indigo (light), deep indigo (dark), signal amber, status green. */
 :root {
-  --bg: #f3f1ea;
-  --surface: #fbfaf6;
-  --border: #d9d5c8;
-  --heading: #1b1a17;
-  --text: #3d3b35;
-  --muted: #6e6b62;
-  --accent: #9a5400;
-  --accent-ink: #fbfaf6;
-  --accent-soft: rgba(154, 84, 0, 0.08);
-  --ok: #2f7d3a;
+  --bg: #f7f7fc;
+  --bg-edge: #dadaf1;
+  --surface: #ffffff;
+  --border: #bebee6;
+  --heading: #121230;
+  --text: #333372;
+  --muted: #565688;
+  --accent: #8f4e00;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(143, 78, 0, 0.08);
+  --ok: #2a7135;
+  /* Horizontal so the sticky status bar can repeat it and blend in. Stops follow a smoothstep curve to avoid a visible crease. */
+  --page-gradient: linear-gradient(
+    90deg,
+    var(--bg-edge),
+    color-mix(in srgb, var(--bg) 16%, var(--bg-edge)) 12.5%,
+    color-mix(in srgb, var(--bg) 50%, var(--bg-edge)) 25%,
+    color-mix(in srgb, var(--bg) 84%, var(--bg-edge)) 37.5%,
+    var(--bg) 50%,
+    color-mix(in srgb, var(--bg) 84%, var(--bg-edge)) 62.5%,
+    color-mix(in srgb, var(--bg) 50%, var(--bg-edge)) 75%,
+    color-mix(in srgb, var(--bg) 16%, var(--bg-edge)) 87.5%,
+    var(--bg-edge)
+  );
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #151513;
-  --surface: #1c1c19;
-  --border: #2e2d28;
-  --heading: #ecebe4;
-  --text: #b9b7ad;
-  --muted: #85837a;
+  --bg: #22225b;
+  --bg-edge: #121230;
+  --surface: #28286a;
+  --border: #4242b1;
+  --heading: #f7f7fc;
+  --text: #dadaf1;
+  --muted: #afafe1;
   --accent: #f2a93b;
-  --accent-ink: #151513;
+  --accent-ink: #181840;
   --accent-soft: rgba(242, 169, 59, 0.1);
   --ok: #7bc47f;
   color-scheme: dark;
@@ -49,7 +64,7 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: var(--bg) var(--page-gradient);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
 }

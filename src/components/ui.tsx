@@ -76,7 +76,7 @@ export function SocialLinks() {
 /** Top status bar shared by both pages. */
 export function StatusBar({ children }: { children?: React.ReactNode }) {
   return (
-    <div className="sticky top-0 z-30 border-b border-border bg-bg/95 backdrop-blur-sm">
+    <div className="sticky top-0 z-30 border-b border-border bg-(image:--page-gradient)">
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-muted md:px-8">
         <div className="flex items-center gap-3">
           <span aria-hidden className="status-dot inline-block h-2 w-2 bg-ok" />

@@ -6,7 +6,8 @@ export default function Archive() {
     <>
       <StatusBar>
         <a href="/" className="hover:text-accent">
-          ← {profile.name}
+          ← <span className="sm:hidden">Home</span>
+          <span className="hidden sm:inline">{profile.name}</span>
         </a>
       </StatusBar>
 
@@ -20,7 +21,7 @@ export default function Archive() {
         </header>
 
         <table className="mt-10 w-full border-collapse text-left">
-          <thead className="font-mono text-[11px] uppercase tracking-wider text-muted">
+          <thead className="font-mono text-xs uppercase tracking-wider text-muted">
             <tr className="border-b border-border">
               <th className="py-3 pr-4 font-normal">Year</th>
               <th className="py-3 pr-4 font-normal">Project</th>

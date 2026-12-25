@@ -170,7 +170,7 @@ export function DotNav({ sections }: { sections: Section[] }) {
               />
               <span
                 aria-hidden
-                className="pointer-events-none absolute right-full whitespace-nowrap border border-border bg-surface px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-heading opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="pointer-events-none absolute right-full whitespace-nowrap border border-border bg-surface px-2 py-0.5 font-mono text-xs uppercase tracking-wider text-heading opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
               >
                 {label}
               </span>

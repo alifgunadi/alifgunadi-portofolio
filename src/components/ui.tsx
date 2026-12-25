@@ -6,7 +6,7 @@ export function Tags({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies">
       {items.map((t) => (
-        <li key={t} className="border border-border px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide text-muted">
+        <li key={t} className="border border-border px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-muted">
           {t}
         </li>
       ))}
@@ -77,8 +77,8 @@ export function SocialLinks() {
 export function StatusBar({ children }: { children?: React.ReactNode }) {
   return (
     <div className="sticky top-0 z-30 border-b border-border bg-(image:--page-gradient)">
-      <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-muted md:px-8">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3 font-mono text-xs uppercase tracking-wider text-muted md:px-8">
+        <div className="flex items-center gap-2 sm:gap-3">
           <span aria-hidden className="status-dot inline-block h-2 w-2 bg-ok" />
           <span>Jakarta, ID</span>
           <span aria-hidden>·</span>

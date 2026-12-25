@@ -3,7 +3,7 @@
 /* Control-room palette: pale indigo (light), deep indigo (dark), signal amber, status green. */
 :root {
   --bg: #f7f7fc;
-  --bg-edge: #dadaf1;
+  --bg-edge: #e8e8f7;
   --surface: #ffffff;
   --border: #bebee6;
   --heading: #121230;
@@ -112,14 +112,14 @@ body {
   flex-direction: column;
   min-height: calc(100svh - var(--bar));
   background: var(--bg) var(--page-gradient);
-  transform: scale(calc(1 - 0.06 * var(--cover, 0)));
+  transform: scale(calc(1 - 0.03 * var(--cover, 0)));
   transform-origin: 50% calc(100% - 50svh);
 }
 
 .panel ~ .panel .panel-sheet {
   box-shadow:
     0 -1px 0 var(--border),
-    0 -16px 40px color-mix(in srgb, var(--shade) 45%, transparent);
+    0 -16px 40px color-mix(in srgb, var(--shade) 28%, transparent);
 }
 
 .panel-sheet::after {
@@ -127,7 +127,7 @@ body {
   position: absolute;
   inset: 0;
   background: var(--shade);
-  opacity: calc(0.65 * var(--cover, 0));
+  opacity: calc(0.35 * var(--cover, 0));
   pointer-events: none;
 }
 

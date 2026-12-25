@@ -98,7 +98,7 @@ export default function Home() {
           <ul className="space-y-6">
             {projects.map((p, i) => (
               <li key={p.name} className="border border-border bg-surface transition-colors hover:border-accent">
-                <div className="flex items-center justify-between border-b border-border px-5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+                <div className="flex items-center justify-between border-b border-border px-5 py-2 font-mono text-xs uppercase tracking-wider text-muted">
                   <span>PRJ-{String(i + 1).padStart(2, "0")}</span>
                   <span>{p.note ?? "Personal project"}</span>
                 </div>
@@ -143,7 +143,7 @@ export default function Home() {
           id="contact"
           label="Contact"
           footer={
-            <footer className="flex flex-wrap justify-between gap-2 border-t border-border py-8 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <footer className="flex flex-wrap justify-between gap-2 border-t border-border py-8 font-mono text-xs uppercase tracking-wider text-muted">
               <span>
                 © {new Date().getFullYear()} {profile.name}
               </span>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useActiveSection, type Section } from "./stack";
 
 /** Live local time in Jakarta (WIB, UTC+7). */
 export function Clock() {
@@ -14,22 +15,8 @@ export function Clock() {
   return <span>{time} WIB</span>;
 }
 
-export function SectionNav({ sections }: { sections: { id: string; label: string }[] }) {
-  const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: "-35% 0px -60% 0px" },
-    );
-    for (const { id } of sections) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, [sections]);
+export function SectionNav({ sections }: { sections: Section[] }) {
+  const active = useActiveSection(sections);
 
   return (
     <nav aria-label="Sections" className="hidden md:block">
@@ -41,7 +28,7 @@ export function SectionNav({ sections }: { sections: { id: string; label: string
               aria-current={active === id ? "true" : undefined}
               className={`transition-colors hover:text-heading ${active === id ? "text-accent" : ""}`}
             >
-              <span className="mr-1 opacity-60">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mr-1 hidden opacity-60 lg:inline">{String(i + 1).padStart(2, "0")}</span>
               {label}
             </a>
           </li>

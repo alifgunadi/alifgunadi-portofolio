@@ -26,6 +26,7 @@
     color-mix(in srgb, var(--bg) 16%, var(--bg-edge)) 87.5%,
     var(--bg-edge)
   );
+  --shade: #8484d1;
   color-scheme: light;
 }
 
@@ -41,6 +42,7 @@
   --accent-ink: #181840;
   --accent-soft: rgba(242, 169, 59, 0.1);
   --ok: #7bc47f;
+  --shade: #080814;
   color-scheme: dark;
 }
 
@@ -87,6 +89,82 @@ body {
 
 .status-dot {
   animation: blink 2.4s steps(1) infinite;
+}
+
+/* Stacked pages. --bar, --panel-h, and --cover (0 to 1) are set in components/stack.tsx. */
+.stack {
+  --bar: 3rem;
+}
+
+.panel-anchor {
+  scroll-margin-top: var(--bar);
+}
+
+.panel {
+  position: sticky;
+  /* A panel taller than the screen gets a negative offset, so it sticks at its end. */
+  top: min(var(--bar), calc(100svh - var(--panel-h, 0px)));
+}
+
+.panel-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--bar));
+  background: var(--bg) var(--page-gradient);
+  transform: scale(calc(1 - 0.06 * var(--cover, 0)));
+  transform-origin: 50% calc(100% - 50svh);
+}
+
+.panel ~ .panel .panel-sheet {
+  box-shadow:
+    0 -1px 0 var(--border),
+    0 -16px 40px color-mix(in srgb, var(--shade) 45%, transparent);
+}
+
+.panel-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
+  opacity: calc(0.65 * var(--cover, 0));
+  pointer-events: none;
+}
+
+.panel[data-covering] .panel-sheet {
+  will-change: transform;
+}
+
+/* Hidden with opacity, not visibility, so its links stay reachable by keyboard. */
+.panel[data-covered] .panel-sheet {
+  opacity: 0;
+}
+
+.panel-content {
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack[data-motion] .panel:not([data-seen]) .panel-content {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Plain scrolling page for print and for people who prefer less motion. */
+@media print, (prefers-reduced-motion: reduce) {
+  .panel {
+    position: static;
+  }
+  .panel-sheet,
+  .panel-content {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .panel-sheet::after {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
